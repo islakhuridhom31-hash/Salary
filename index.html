@@ -63,6 +63,7 @@
 </div>
 </section>
 <section class="view" id="reports">
+<div class="card" style="margin-bottom:16px"><div class="section-head" style="margin-bottom:0"><div><h3>Pilih periode laporan</h3><p>Pilih bulan dan tahun untuk melihat laporan keuangan.</p></div><input id="reportMonthPicker" type="month" aria-label="Pilih bulan laporan" style="background:#111315;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;color-scheme:dark"></div></div>
 <div class="grid report-grid">
 <div class="card"><div class="stat-head">Total pemasukan actual</div><div class="stat-value positive" id="reportIncome">Rp0</div><div class="stat-foot">Bulan terpilih</div></div>
 <div class="card"><div class="stat-head">Total pengeluaran actual</div><div class="stat-value negative" id="reportExpense">Rp0</div><div class="stat-foot">Bulan terpilih</div></div>
@@ -151,7 +152,8 @@ $('goalForm').onsubmit=e=>{e.preventDefault();let id=$('goalId').value,g={id:id|
 function resetGoal(){$('goalForm').reset();$('goalId').value='';$('goalSaved').value=0;$('goalFormTitle').textContent='Tambah tujuan'}$('resetGoal').onclick=resetGoal;
 $('profileForm').onsubmit=e=>{e.preventDefault();state.profile={name:$('profileName').value.trim()||'Pengguna',email:$('profileEmail').value.trim(),note:$('profileNote').value.trim()};save();alert('Profil berhasil disimpan.')};
 $('addCategory').onclick=()=>{let c=$('newCategory').value.trim();if(c&&!state.categories.some(x=>x.toLowerCase()===c.toLowerCase())){state.categories.push(c);$('newCategory').value='';save()}};
-['searchTx','filterMode','filterType','filterCategory'].forEach(id=>$(id).addEventListener('input',renderTransactions));$('monthPicker').onchange=render;
+['searchTx','filterMode','filterType','filterCategory'].forEach(id=>$(id).addEventListener('input',renderTransactions));$('monthPicker').onchange=()=>{if($('reportMonthPicker'))$('reportMonthPicker').value=month();render()};
+$('reportMonthPicker').onchange=()=>{$('monthPicker').value=$('reportMonthPicker').value;render()};
 $('toggleSidebar').onclick=()=>{let s=$('sidebar');if(innerWidth<=900)s.classList.toggle('expanded');else s.classList.toggle('collapsed')};
 function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));let names={dashboard:['Dashboard','Ringkasan keuangan bulananmu.'],transactions:['Transaksi','Kelola seluruh pemasukan dan pengeluaran.'],goals:['Plan Tabungan','Atur tujuan dan target tabunganmu.'],reports:['Laporan Bulanan','Evaluasi keuangan berdasarkan bulan.'],profile:['Profil & Pengaturan','Atur identitas dan kategori transaksi.']};$('pageTitle').textContent=names[v][0];$('pageSub').textContent=names[v][1];if(innerWidth<=900)$('sidebar').classList.remove('expanded')}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showView(b.dataset.goto));
